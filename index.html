@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title lang="cn" class="lang-cn">赛博智谷 | AI机器人×一人公司×全链孵化</title>
+  <title lang="en" class="lang-en" style="display:none">Cyber Wisdom Valley | AI Robotics × Solo Founders × Incubation</title>
+  <meta name="description" content="赛博智谷 — AI机器人领域的一人公司孵化器，提供100家金融机构、100家上市公司、100位博士导师的生态支持。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-dark': '#0A1628',
+            'cyber-darker': '#0F1B33',
+            'cyber-card': '#1A2744',
+            'cyber-card2': '#1E2D4A',
+            'cyber-cyan': '#00D4AA',
+            'cyber-cyan2': '#0891B2',
+            'cyber-text': '#F8FAFC',
+            'cyber-muted': '#94A3B8',
+            'cyber-border': '#1E3A5F',
+            'cyber-border2': '#2D4A7A',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0A1628] text-[#F8FAFC] antialiased">
+
+<!-- ===== Navigation ===== -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+        <span class="logo-text hidden sm:block">赛博智谷</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a>
+        <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a>
+        <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a>
+        <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a>
+        <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a>
+        <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="动态" data-en="Blog">动态</a>
+        <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="加入我们" data-en="Join">加入我们</a>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="ml-4 px-3 py-1.5 text-sm border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg hover:bg-[#00D4AA]/10 transition-all">English</button>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <div class="flex md:hidden items-center gap-3">
+        <button id="lang-toggle-mobile" onclick="toggleLanguage()" class="px-2 py-1 text-xs border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg">English</button>
+        <button id="menu-toggle" class="p-2" aria-expanded="false">
+          <span class="hamburger-line block"></span>
+          <span class="hamburger-line mid block mt-1.5"></span>
+          <span class="hamburger-line block mt-1.5"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 px-4" style="background:rgba(10,22,40,0.98);">
+    <div class="flex flex-col gap-2 pb-4">
+      <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="首页" data-en="Home">首页</a>
+      <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="生态资源" data-en="Ecosystem">生态资源</a>
+      <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="标杆案例" data-en="Cases">标杆案例</a>
+      <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="场地空间" data-en="Space">场地空间</a>
+      <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="理念" data-en="Philosophy">理念</a>
+      <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="动态" data-en="Blog">动态</a>
+      <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]" data-cn="加入我们" data-en="Join">加入我们</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero Section ===== -->
+<section class="hero-grid min-h-screen flex items-center relative overflow-hidden pt-16">
+  <div class="absolute inset-0 bg-gradient-to-b from-[#00D4AA]/5 via-transparent to-transparent pointer-events-none"></div>
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00D4AA]/5 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-[#0891B2]/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
+    <div class="max-w-4xl">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA] text-sm mb-8 fade-in">
+        <span class="w-2 h-2 bg-[#00D4AA] rounded-full animate-pulse"></span>
+        <span data-cn="AI机器人孵化器" data-en="AI Robotics Incubator">AI机器人孵化器</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 fade-in">
+        <span data-cn="一人即军团" data-en="One Person">一人即军团</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#00D4AA] to-[#0891B2]">
+          <span data-cn="智造即未来" data-en="One Army · Build the Future">智造即未来</span>
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-[#94A3B8] mb-10 max-w-2xl fade-in">
+        <span data-cn="AI 机器人 × 一人公司 × 全链孵化" data-en="AI Robotics × Solo Founders × Full-Stack Incubation">AI 机器人 × 一人公司 × 全链孵化</span>
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-wrap gap-4 fade-in">
+        <a href="join.html" class="btn-cyan text-lg px-8 py-4">
+          <span data-cn="加入赛博智谷" data-en="Join Cyber Wisdom Valley">加入赛博智谷</span>
+        </a>
+        <a href="#ecosystem" class="btn-cyan-outline text-lg px-8 py-4">
+          <span data-cn="了解更多" data-en="Learn More">了解更多</span>
+        </a>
+      </div>
+
+      <!-- Counter Badges -->
+      <div class="grid grid-cols-3 gap-6 sm:gap-12 mt-20 fade-in">
+        <div class="text-center">
+          <div class="counter-number" data-counter="100" data-suffix="+"></div>
+          <p class="text-sm text-[#94A3B8] mt-2">
+            <span data-cn="金融机构" data-en="Financial Institutions">金融机构</span>
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="counter-number" data-counter="100" data-suffix="+"></div>
+          <p class="text-sm text-[#94A3B8] mt-2">
+            <span data-cn="上市公司" data-en="Public Companies">上市公司</span>
+          </p>
+        </div>
+        <div class="text-center">
+          <div class="counter-number" data-counter="100" data-suffix="+"></div>
+          <p class="text-sm text-[#94A3B8] mt-2">
+            <span data-cn="博士导师" data-en="PhD Mentors">博士导师</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ecosystem Section ===== -->
+<section id="ecosystem" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+        <span data-cn="你不需要单打独斗" data-en="You Don't Have to Go It Alone">你不需要单打独斗</span>
+      </h2>
+      <p class="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+        <span data-cn="三大生态支柱，为你从0到1保驾护航" data-en="Three pillars to support you from 0 to 1">三大生态支柱，为你从0到1保驾护航</span>
+      </p>
+    </div>
+
+    <!-- 3 Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-16">
+      <div class="card-dark p-8 fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mb-6">🏦</div>
+        <h3 class="text-2xl font-bold mb-2" data-cn="100家金融机构赋能" data-en="100 Financial Institutions">100家金融机构赋能</h3>
+        <p class="text-[#94A3B8]" data-cn="融资对接 · 供应链金融 · 政策补贴申报辅导" data-en="Funding · Supply Chain Finance · Policy Advisory">融资对接 · 供应链金融 · 政策补贴申报辅导</p>
+      </div>
+      <div class="card-dark p-8 fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mb-6">🏭</div>
+        <h3 class="text-2xl font-bold mb-2" data-cn="100家上市公司资源合作" data-en="100 Public Companies">100家上市公司资源合作</h3>
+        <p class="text-[#94A3B8]" data-cn="产业落地 · 渠道共享 · 上下游供应链对接" data-en="Industry Access · Channel Sharing · Supply Chain">产业落地 · 渠道共享 · 上下游供应链对接</p>
+      </div>
+      <div class="card-dark p-8 fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mb-6">🎓</div>
+        <h3 class="text-2xl font-bold mb-2" data-cn="100位博士导师" data-en="100 PhD Mentors">100位博士导师</h3>
+        <p class="text-[#94A3B8]" data-cn="机械 · 电子 · AI算法 · 机器人控制 · 材料科学" data-en="Mechanics · Electronics · AI · Robotics · Materials">机械 · 电子 · AI算法 · 机器人控制 · 材料科学</p>
+      </div>
+    </div>
+
+    <!-- SJTU Partnership Badge -->
+    <div class="text-center fade-in">
+      <div class="inline-flex items-center gap-4 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#00D4AA]/5 to-[#0891B2]/5 border border-[#00D4AA]/20">
+        <div class="w-12 h-12 rounded-xl bg-[#00D4AA]/20 flex items-center justify-center text-xl">🎓</div>
+        <div class="text-left">
+          <p class="font-bold text-lg" data-cn="上海交大产学研合作" data-en="SJTU Academia-Industry Partnership">上海交大产学研合作</p>
+          <p class="text-sm text-[#94A3B8]" data-cn="科技成果转化 · 联合实验室 · 学生创业扶持" data-en="Tech Transfer · Joint Labs · Student Entrepreneurship">科技成果转化 · 联合实验室 · 学生创业扶持</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Incubation Space Section ===== -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+        <span data-cn="从想法到原型，都在这里完成" data-en="From Idea to Prototype, All Under One Roof">从想法到原型，都在这里完成</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <img src="https://placehold.co/600x400/1A2744/00D4AA?text=Incubation+Space&font=inter" alt="Incubation Space" class="rounded-2xl w-full border border-[#1E3A5F]">
+      </div>
+      <div class="space-y-6 fade-in">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#00D4AA]/10 flex items-center justify-center flex-shrink-0 text-lg">💻</div>
+          <div>
+            <h3 class="text-xl font-bold" data-cn="开放式办公区" data-en="Open Workspace">开放式办公区</h3>
+            <p class="text-[#94A3B8]" data-cn="灵活工位、高速网络、24小时开放" data-en="Flexible desks, high-speed internet, 24/7 access">灵活工位、高速网络、24小时开放</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#00D4AA]/10 flex items-center justify-center flex-shrink-0 text-lg">🔧</div>
+          <div>
+            <h3 class="text-xl font-bold" data-cn="原型工坊" data-en="Prototyping Workshop">原型工坊</h3>
+            <p class="text-[#94A3B8]" data-cn="3D打印、CNC、基础加工设备" data-en="3D printers, CNC, basic fabrication">3D打印、CNC、基础加工设备</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#00D4AA]/10 flex items-center justify-center flex-shrink-0 text-lg">⚡</div>
+          <div>
+            <h3 class="text-xl font-bold" data-cn="电子实验室" data-en="Electronics Lab">电子实验室</h3>
+            <p class="text-[#94A3B8]" data-cn="示波器、焊接台、嵌入式开发工具" data-en="Oscilloscopes, soldering, embedded tools">示波器、焊接台、嵌入式开发工具</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#00D4AA]/10 flex items-center justify-center flex-shrink-0 text-lg">📋</div>
+          <div>
+            <h3 class="text-xl font-bold" data-cn="共享会议空间" data-en="Shared Meeting Spaces">共享会议空间</h3>
+            <p class="text-[#94A3B8]" data-cn="路演厅、会议室、直播录制间" data-en="Pitch room, meeting rooms, recording studio">路演厅、会议室、直播录制间</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Campus × Industry-Academia Section ===== -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="order-2 md:order-1 fade-in">
+        <span class="tag-cyan mb-4 inline-block" data-cn="产学研合作" data-en="Industry-Academia">产学研合作</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+          <span data-cn="从实验室到市场" data-en="From Lab to Market">从实验室到市场</span>
+        </h2>
+        <p class="text-[#94A3B8] text-lg mb-6">
+          <span data-cn="赛博智谷与上海交通大学深度合作，建立联合实验室和学生创业孵化通道。将前沿科研成果转化为商业化产品，帮助学生创业者跨越从技术到产品的鸿沟。" data-en="Cyber Wisdom Valley partners deeply with Shanghai Jiao Tong University, establishing joint labs and student entrepreneurship孵化 channels. We bridge the gap from research to product.">赛博智谷与上海交通大学深度合作，建立联合实验室和学生创业孵化通道。将前沿科研成果转化为商业化产品，帮助学生创业者跨越从技术到产品的鸿沟。</span>
+        </p>
+        <a href="philosophy.html" class="btn-cyan">
+          <span data-cn="了解更多" data-en="Learn More">了解更多</span>
+        </a>
+      </div>
+      <div class="order-1 md:order-2 fade-in">
+        <img src="https://placehold.co/600x400/1A2744/00D4AA?text=SJTU+Partnership&font=inter" alt="SJTU Partnership" class="rounded-2xl w-full border border-[#1E3A5F]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Student Entrepreneurship Section ===== -->
+<section class="py-24 relative overflow-hidden" style="background: linear-gradient(180deg, #0A1628 0%, #0F1B33 100%);">
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxIiBmaWxsPSIjMDBENEFBIiBmaWxsLW9wYWNpdHk9IjAuMTUiLz48L3N2Zz4=')] opacity-30 pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl mx-auto text-center fade-in">
+      <span class="tag-cyan mb-4 inline-block" data-cn="学生创业计划" data-en="Student Entrepreneurship">学生创业计划</span>
+      <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+        <span data-cn="你的第一个机器人公司，从这里开始" data-en="Your First Robotics Company Starts Here">你的第一个机器人公司，从这里开始</span>
+      </h2>
+      <p class="text-[#94A3B8] text-lg mb-8">
+        <span data-cn="无需团队，无需融资 — 让你专注造东西" data-en="No Team, No Funding Needed — Just Build">无需团队，无需融资 — 让你专注造东西</span>
+      </p>
+      <a href="join.html" class="btn-cyan text-lg px-10 py-4">
+        <span data-cn="我要创业" data-en="Start My Venture">我要创业</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tech Ecosystem Section ===== -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+        <span data-cn="强大的产业伙伴网络" data-en="Strong Industry Partner Network">强大的产业伙伴网络</span>
+      </h2>
+      <p class="text-[#94A3B8] text-lg">
+        <span data-cn="制造业 · 金融科技 · 人工智能 · 机器人" data-en="Manufacturing · FinTech · AI · Robotics">制造业 · 金融科技 · 人工智能 · 机器人</span>
+      </p>
+    </div>
+
+    <!-- Partner Logo Grid -->
+    <div class="sponsor-grid mb-12 fade-in">
+      <div class="sponsor-item">合作伙伴</div>
+      <div class="sponsor-item">合作伙伴</div>
+      <div class="sponsor-item">合作伙伴</div>
+      <div class="sponsor-item">合作伙伴</div>
+      <div class="sponsor-item">合作伙伴</div>
+      <div class="sponsor-item">合作伙伴</div>
+    </div>
+
+    <!-- Tech Tags -->
+    <div class="flex flex-wrap justify-center gap-3 fade-in">
+      <span class="tag-cyan">ROS 2</span>
+      <span class="tag-cyan">Python</span>
+      <span class="tag-cyan">C++</span>
+      <span class="tag-cyan">Computer Vision</span>
+      <span class="tag-cyan">NLP</span>
+      <span class="tag-cyan">SLAM</span>
+      <span class="tag-cyan">FPGA</span>
+      <span class="tag-cyan">Embedded Linux</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Case Preview Section ===== -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+        <span data-cn="标杆案例" data-en="Flagship Case">标杆案例</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+      <div>
+        <img src="https://placehold.co/600x400/1A2744/00D4AA?text=Jianbing+Robot&font=inter" alt="Jianbing Robot" class="rounded-2xl w-full border border-[#1E3A5F]">
+      </div>
+      <div>
+        <span class="tag-cyan mb-4 inline-block" data-cn="旗舰案例" data-en="Flagship">旗舰案例</span>
+        <h3 class="text-3xl font-bold mb-4" data-cn="智能煎饼果子机器人" data-en="Smart Jianbing Robot">智能煎饼果子机器人</h3>
+        <p class="text-[#94A3B8] mb-2" data-cn="6臂协同 · 全自动无人化 · 已落地运营" data-en="6-Arm Coordination · Fully Automated · In Operation">6臂协同 · 全自动无人化 · 已落地运营</p>
+        <p class="text-[#94A3B8] mb-6">从学生宿舍到商业综合体，一个机器人项目从0到1的完整孵化纪实。</p>
+        <a href="cases.html" class="btn-cyan">
+          <span data-cn="查看完整案例" data-en="View Full Case">查看完整案例</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bottom CTA ===== -->
+<section class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-[#00D4AA]/5 to-[#0891B2]/5 pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-4xl sm:text-5xl font-bold mb-8 fade-in">
+      <span data-cn="开始你的机器人创业之旅" data-en="Start Your Robotics Journey">开始你的机器人创业之旅</span>
+    </h2>
+    <div class="flex flex-wrap justify-center gap-4 fade-in">
+      <a href="join.html" class="btn-cyan text-lg px-10 py-4">
+        <span data-cn="立即入驻" data-en="Apply Now">立即入驻</span>
+      </a>
+      <a href="join.html" class="btn-cyan-outline text-lg px-10 py-4">
+        <span data-cn="联系我们" data-en="Contact Us">联系我们</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="border-t border-[#1E3A5F] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+          <span class="logo-text">赛博智谷</span>
+        </div>
+        <p class="text-sm text-[#94A3B8]" data-cn="AI 机器人 × 一人公司 × 全链孵化" data-en="AI Robotics × Solo Founders × Full-Stack Incubation">AI 机器人 × 一人公司 × 全链孵化</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold mb-4" data-cn="快速链接" data-en="Quick Links">快速链接</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="ecosystem.html" class="hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a></li>
+          <li><a href="cases.html" class="hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a></li>
+          <li><a href="space.html" class="hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a></li>
+          <li><a href="philosophy.html" class="hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a></li>
+        </ul>
+      </div>
+
+      <!-- Join -->
+      <div>
+        <h4 class="font-bold mb-4" data-cn="加入我们" data-en="Join Us">加入我们</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="入驻申请" data-en="Application">入驻申请</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="导师合作" data-en="Mentorship">导师合作</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="投资合作" data-en="Investment">投资合作</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-bold mb-4" data-cn="联系方式" data-en="Contact">联系方式</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li data-cn="地址：上海市松江区赛博智谷基地" data-en="Address: Shanghai Songjiang Cyber Wisdom Valley Base">地址：上海市松江区赛博智谷基地</li>
+          <li>contact@cyberwisdomvalley.ai</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-[#1E3A5F] pt-8 text-center text-sm text-[#94A3B8]">
+      <p data-cn="© 2026 赛博智谷 版权所有" data-en="© 2026 Cyber Wisdom Valley. All rights reserved.">© 2026 赛博智谷 版权所有</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

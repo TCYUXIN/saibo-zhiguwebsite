@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title lang="cn" class="lang-cn">加入我们 | 赛博智谷</title>
+  <title lang="en" class="lang-en" style="display:none">Join Us | Cyber Wisdom Valley</title>
+  <meta name="description" content="加入赛博智谷 — 入驻申请、导师合作、投资合作，共同开启AI机器人创业新征程。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-dark': '#0A1628',
+            'cyber-darker': '#0F1B33',
+            'cyber-card': '#1A2744',
+            'cyber-card2': '#1E2D4A',
+            'cyber-cyan': '#00D4AA',
+            'cyber-cyan2': '#0891B2',
+            'cyber-text': '#F8FAFC',
+            'cyber-muted': '#94A3B8',
+            'cyber-border': '#1E3A5F',
+            'cyber-border2': '#2D4A7A',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0A1628] text-[#F8FAFC] antialiased">
+
+<!-- ===== Navigation ===== -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+        <span class="logo-text hidden sm:block">赛博智谷</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a>
+        <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a>
+        <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a>
+        <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a>
+        <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a>
+        <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="动态" data-en="Blog">动态</a>
+        <a href="join.html" class="px-3 py-2 text-sm text-[#00D4AA] font-medium" data-cn="加入我们" data-en="Join">加入我们</a>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="ml-4 px-3 py-1.5 text-sm border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg hover:bg-[#00D4AA]/10 transition-all">English</button>
+      </div>
+      <div class="flex md:hidden items-center gap-3">
+        <button id="lang-toggle-mobile" onclick="toggleLanguage()" class="px-2 py-1 text-xs border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg">English</button>
+        <button id="menu-toggle" class="p-2" aria-expanded="false">
+          <span class="hamburger-line block"></span>
+          <span class="hamburger-line mid block mt-1.5"></span>
+          <span class="hamburger-line block mt-1.5"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 px-4" style="background:rgba(10,22,40,0.98);">
+    <div class="flex flex-col gap-2 pb-4">
+      <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">首页</a>
+      <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">生态资源</a>
+      <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">标杆案例</a>
+      <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">场地空间</a>
+      <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">理念</a>
+      <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">动态</a>
+      <a href="join.html" class="px-3 py-2 text-sm text-[#00D4AA]">加入我们</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <span class="tag-cyan mb-4 inline-block fade-in" data-cn="加入我们" data-en="Join Us">加入我们</span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold mb-6 fade-in">
+        <span data-cn="一起构建机器人创业的未来" data-en="Build the Future of Robotics Together">一起构建机器人创业的未来</span>
+      </h1>
+      <p class="text-lg text-[#94A3B8] fade-in" data-cn="无论你是创业者、导师还是投资人，赛博智谷都欢迎你的加入" data-en="Whether you're a founder, mentor, or investor, Cyber Wisdom Valley welcomes you.">无论你是创业者、导师还是投资人，赛博智谷都欢迎你的加入</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Three Entry Cards ===== -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Card 1: 入驻申请 -->
+      <div class="card-dark p-8 fade-in text-center">
+        <div class="w-16 h-16 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-3xl mx-auto mb-6">🚀</div>
+        <h3 class="text-2xl font-bold mb-3" data-cn="入驻申请" data-en="Incubation Application">入驻申请</h3>
+        <p class="text-[#94A3B8] mb-6" data-cn="提交你的机器人创业项目，获得赛博智谷全链孵化支持。办公空间、资金对接、技术指导一应俱全。" data-en="Submit your robotics project and get full-stack incubation support: workspace, funding, and technical mentoring.">提交你的机器人创业项目，获得赛博智谷全链孵化支持。</p>
+        <a href="#form" class="btn-cyan inline-block w-full text-center" data-cn="立即申请入驻" data-en="Apply for Incubation">立即申请入驻</a>
+      </div>
+
+      <!-- Card 2: 导师合作 -->
+      <div class="card-dark p-8 fade-in text-center">
+        <div class="w-16 h-16 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-3xl mx-auto mb-6">🎓</div>
+        <h3 class="text-2xl font-bold mb-3" data-cn="导师合作" data-en="Mentor Partnership">导师合作</h3>
+        <p class="text-[#94A3B8] mb-6" data-cn="加入赛博智谷博士导师网络，把你的专业知识和行业经验传递给下一代机器人创业者。" data-en="Join the PhD mentor network and pass on your expertise to the next generation of robotics founders.">加入赛博智谷博士导师网络，把你的专业知识和行业经验传递给下一代机器人创业者。</p>
+        <a href="#form" class="btn-cyan-outline inline-block w-full text-center" data-cn="申请成为导师" data-en="Apply as a Mentor">申请成为导师</a>
+      </div>
+
+      <!-- Card 3: 投资合作 -->
+      <div class="card-dark p-8 fade-in text-center">
+        <div class="w-16 h-16 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-3xl mx-auto mb-6">💰</div>
+        <h3 class="text-2xl font-bold mb-3" data-cn="投资合作" data-en="Investment Partnership">投资合作</h3>
+        <p class="text-[#94A3B8] mb-6" data-cn="关注AI机器人赛道？加入赛博智谷投资联盟，优先获取优质项目源和联合投资机会。" data-en="Interested in AI robotics? Join the investment alliance for priority deal flow and co-investment opportunities.">关注AI机器人赛道？加入赛博智谷投资联盟，优先获取优质项目源和联合投资机会。</p>
+        <a href="#form" class="btn-cyan-outline inline-block w-full text-center" data-cn="投资合作咨询" data-en="Investment Inquiry">投资合作咨询</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact Info ===== -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4" data-cn="联系方式" data-en="Contact Information">联系方式</h2>
+      <p class="text-[#94A3B8] text-lg" data-cn="随时与我们取得联系" data-en="Get in touch anytime">随时与我们取得联系</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 fade-in">
+      <div class="card-glass p-8 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mx-auto mb-4">📍</div>
+        <h3 class="font-bold mb-2" data-cn="地址" data-en="Address">地址</h3>
+        <p class="text-[#94A3B8] text-sm" data-cn="上海市松江区赛博智谷基地" data-en="Shanghai Songjiang Cyber Wisdom Valley Base">上海市松江区赛博智谷基地</p>
+      </div>
+      <div class="card-glass p-8 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mx-auto mb-4">📧</div>
+        <h3 class="font-bold mb-2" data-cn="邮箱" data-en="Email">邮箱</h3>
+        <p class="text-[#94A3B8] text-sm">contact@cyberwisdomvalley.ai</p>
+      </div>
+      <div class="card-glass p-8 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-[#00D4AA]/10 flex items-center justify-center text-2xl mx-auto mb-4">💬</div>
+        <h3 class="font-bold mb-2" data-cn="微信" data-en="WeChat">微信</h3>
+        <p class="text-[#94A3B8] text-sm" data-cn="CyberWisdomValley" data-en="CyberWisdomValley">CyberWisdomValley</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Application Form ===== -->
+<section id="form" class="py-24">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 fade-in">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-4" data-cn="入驻申请表单" data-en="Application Form">入驻申请表单</h2>
+      <p class="text-[#94A3B8] text-lg" data-cn="填写以下信息，我们将在3个工作日内与你联系" data-en="Fill out the form below and we'll get back to you within 3 business days.">填写以下信息，我们将在3个工作日内与你联系</p>
+    </div>
+
+    <form class="space-y-6 fade-in" onsubmit="event.preventDefault(); alert('表单已提交（演示功能）');">
+      <!-- Name -->
+      <div>
+        <label class="form-label">
+          <span data-cn="姓名" data-en="Name">姓名</span> <span class="text-[#00D4AA]">*</span>
+          <span class="text-[#64748B] text-xs ml-2" data-cn="(Name)" data-en="(姓名)">(Name)</span>
+        </label>
+        <input type="text" class="form-input" placeholder="张三 / John Doe" required>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="form-label">
+          <span data-cn="邮箱" data-en="Email">邮箱</span> <span class="text-[#00D4AA]">*</span>
+          <span class="text-[#64748B] text-xs ml-2" data-cn="(Email)" data-en="(邮箱)">(Email)</span>
+        </label>
+        <input type="email" class="form-input" placeholder="example@email.com" required>
+      </div>
+
+      <!-- WeChat -->
+      <div>
+        <label class="form-label">
+          <span data-cn="微信" data-en="WeChat">微信</span>
+          <span class="text-[#64748B] text-xs ml-2" data-cn="(WeChat)" data-en="(微信)">(WeChat)</span>
+        </label>
+        <input type="text" class="form-input" placeholder="your_wechat_id">
+      </div>
+
+      <!-- Project Description -->
+      <div>
+        <label class="form-label">
+          <span data-cn="项目简介" data-en="Project Description">项目简介</span> <span class="text-[#00D4AA]">*</span>
+          <span class="text-[#64748B] text-xs ml-2" data-cn="(Project Description)" data-en="(项目简介)">(Project Description)</span>
+        </label>
+        <textarea class="form-input min-h-[120px] resize-y" placeholder="请简要描述你的创业项目 / Briefly describe your venture" required></textarea>
+      </div>
+
+      <!-- Requirements -->
+      <div>
+        <label class="form-label">
+          <span data-cn="需求描述" data-en="Requirements">需求描述</span> <span class="text-[#00D4AA]">*</span>
+          <span class="text-[#64748B] text-xs ml-2" data-cn="(Requirements)" data-en="(需求描述)">(Requirements)</span>
+        </label>
+        <textarea class="form-input min-h-[120px] resize-y" placeholder="你需要什么样的支持？资金、技术、还是场地？/ What kind of support do you need?" required></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center pt-4">
+        <button type="submit" class="btn-cyan text-lg px-12 py-4 cursor-pointer" data-cn="提交申请" data-en="Submit Application">提交申请</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="border-t border-[#1E3A5F] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+          <span class="logo-text">赛博智谷</span>
+        </div>
+        <p class="text-sm text-[#94A3B8]" data-cn="AI 机器人 × 一人公司 × 全链孵化" data-en="AI Robotics × Solo Founders × Full-Stack Incubation">AI 机器人 × 一人公司 × 全链孵化</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="快速链接" data-en="Quick Links">快速链接</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="index.html" class="hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a></li>
+          <li><a href="ecosystem.html" class="hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a></li>
+          <li><a href="cases.html" class="hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a></li>
+          <li><a href="space.html" class="hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a></li>
+          <li><a href="philosophy.html" class="hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="加入我们" data-en="Join Us">加入我们</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="入驻申请" data-en="Application">入驻申请</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="导师合作" data-en="Mentorship">导师合作</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="投资合作" data-en="Investment">投资合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="联系方式" data-en="Contact">联系方式</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li data-cn="地址：上海市松江区赛博智谷基地" data-en="Address: Shanghai Songjiang Cyber Wisdom Valley Base">地址：上海市松江区赛博智谷基地</li>
+          <li>contact@cyberwisdomvalley.ai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[#1E3A5F] pt-8 text-center text-sm text-[#94A3B8]">
+      <p data-cn="© 2026 赛博智谷 版权所有" data-en="© 2026 Cyber Wisdom Valley. All rights reserved.">© 2026 赛博智谷 版权所有</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

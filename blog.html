@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title lang="cn" class="lang-cn">动态 | 赛博智谷</title>
+  <title lang="en" class="lang-en" style="display:none">Blog | Cyber Wisdom Valley</title>
+  <meta name="description" content="赛博智谷动态 — 创业记录、技术笔记、方法论，AI机器人领域一人公司的前沿洞察与实战分享。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-dark': '#0A1628',
+            'cyber-darker': '#0F1B33',
+            'cyber-card': '#1A2744',
+            'cyber-card2': '#1E2D4A',
+            'cyber-cyan': '#00D4AA',
+            'cyber-cyan2': '#0891B2',
+            'cyber-text': '#F8FAFC',
+            'cyber-muted': '#94A3B8',
+            'cyber-border': '#1E3A5F',
+            'cyber-border2': '#2D4A7A',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0A1628] text-[#F8FAFC] antialiased">
+
+<!-- ===== Navigation ===== -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+        <span class="logo-text hidden sm:block">赛博智谷</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a>
+        <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a>
+        <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a>
+        <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a>
+        <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a>
+        <a href="blog.html" class="px-3 py-2 text-sm text-[#00D4AA] font-medium" data-cn="动态" data-en="Blog">动态</a>
+        <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="加入我们" data-en="Join">加入我们</a>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="ml-4 px-3 py-1.5 text-sm border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg hover:bg-[#00D4AA]/10 transition-all">English</button>
+      </div>
+      <div class="flex md:hidden items-center gap-3">
+        <button id="lang-toggle-mobile" onclick="toggleLanguage()" class="px-2 py-1 text-xs border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg">English</button>
+        <button id="menu-toggle" class="p-2" aria-expanded="false">
+          <span class="hamburger-line block"></span>
+          <span class="hamburger-line mid block mt-1.5"></span>
+          <span class="hamburger-line block mt-1.5"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 px-4" style="background:rgba(10,22,40,0.98);">
+    <div class="flex flex-col gap-2 pb-4">
+      <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">首页</a>
+      <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">生态资源</a>
+      <a href="cases.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">标杆案例</a>
+      <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">场地空间</a>
+      <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">理念</a>
+      <a href="blog.html" class="px-3 py-2 text-sm text-[#00D4AA]">动态</a>
+      <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">加入我们</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Page Header / Hero ===== -->
+<section class="page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <span class="tag-cyan mb-4 inline-block fade-in" data-cn="动态" data-en="Blog">动态</span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold mb-6 fade-in">
+        <span data-cn="最新动态与深度洞察" data-en="Latest News & Insights">最新动态与深度洞察</span>
+      </h1>
+      <p class="text-lg text-[#94A3B8] fade-in" data-cn="创业记录 · 技术笔记 · 方法论 — 一人公司的全方位实战分享" data-en="Entrepreneurship · Tech Notes · Methodology — Real-world insights for solo founders">创业记录 · 技术笔记 · 方法论 — 一人公司的全方位实战分享</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Category Filter ===== -->
+<section class="py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center gap-3 fade-in">
+      <span class="text-sm text-[#94A3B8] mr-2" data-cn="分类：" data-en="Filter:">分类：</span>
+      <button class="tag-cyan cursor-pointer bg-[#00D4AA]/20 border-[#00D4AA]" data-filter="all" data-cn="全部" data-en="All">全部</button>
+      <button class="tag-cyan cursor-pointer hover:bg-[#00D4AA]/20 transition-colors" data-filter="entrepreneurship" data-cn="创业记录" data-en="Entrepreneurship">创业记录</button>
+      <button class="tag-cyan cursor-pointer hover:bg-[#00D4AA]/20 transition-colors" data-filter="tech" data-cn="技术笔记" data-en="Tech Notes">技术笔记</button>
+      <button class="tag-cyan cursor-pointer hover:bg-[#00D4AA]/20 transition-colors" data-filter="methodology" data-cn="方法论" data-en="Methodology">方法论</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Blog Card Grid ===== -->
+<section class="pb-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Article 1 -->
+      <article class="blog-card fade-in" data-category="entrepreneurship">
+        <img src="https://placehold.co/800x500/1A2744/00D4AA?text=Jianbing+Robot+Story&font=inter" alt="Jianbing Robot" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-04-15</span>
+            <span class="tag-cyan text-xs" data-cn="创业记录" data-en="Entrepreneurship">创业记录</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="从宿舍到商业综合体：煎饼果子机器人的6个月" data-en="From Dorm to Mall: The Jianbing Robot's 6-Month Journey">从宿舍到商业综合体：煎饼果子机器人的6个月</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="一个交大博士生的创业故事：如何在宿舍用3D打印造出第一代原型，并通过赛博智谷孵化在半年内实现商业落地。" data-en="A SJTU PhD student's story: building the first prototype with a 3D printer in his dorm, then going commercial in 6 months through Cyber Wisdom Valley's incubation.">一个交大博士生的创业故事：如何在宿舍用3D打印造出第一代原型，并通过赛博智谷孵化在半年内实现商业落地。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="blog-card fade-in" data-category="tech">
+        <img src="https://placehold.co/800x500/1A2744/0891B2?text=ROS2+Guide&font=inter" alt="ROS 2 Guide" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-04-08</span>
+            <span class="tag-cyan text-xs" data-cn="技术笔记" data-en="Tech Notes">技术笔记</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="ROS 2 入门指南：一人公司如何快速搭建机器人系统" data-en="ROS 2 Beginner's Guide: How Solo Founders Build Robot Systems Fast">ROS 2 入门指南：一人公司如何快速搭建机器人系统</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="从零开始搭建ROS 2开发环境，涵盖节点通信、SLAM建图、运动控制等核心模块，助你快速上手。" data-en="Set up a ROS 2 dev environment from scratch: node communication, SLAM mapping, motion control, and more.">从零开始搭建ROS 2开发环境，涵盖节点通信、SLAM建图、运动控制等核心模块，助你快速上手。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="blog-card fade-in" data-category="methodology">
+        <img src="https://placehold.co/800x500/1A2744/00D4AA?text=Solo+Founder+Method&font=inter" alt="Solo Founder" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-04-01</span>
+            <span class="tag-cyan text-xs" data-cn="方法论" data-en="Methodology">方法论</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="一人公司MVP方法论：如何用最小资源验证机器人产品" data-en="The Solo Founder MVP: Validating a Robot Product with Minimal Resources">一人公司MVP方法论：如何用最小资源验证机器人产品</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="没有团队和资金？用这套MVP框架，从用户需求验证到快速原型迭代，让你的机器人项目从0到1。" data-en="No team or funding? Use this MVP framework to validate user needs and iterate fast from 0 to 1.">没有团队和资金？用这套MVP框架，从用户需求验证到快速原型迭代，让你的机器人项目从0到1。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+      <!-- Article 4 -->
+      <article class="blog-card fade-in" data-category="entrepreneurship">
+        <img src="https://placehold.co/800x500/1A2744/0891B2?text=Funding+Tips&font=inter" alt="Funding Tips" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-03-20</span>
+            <span class="tag-cyan text-xs" data-cn="创业记录" data-en="Entrepreneurship">创业记录</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="机器人创业融资避坑指南" data-en="Robotics Startup Funding: A Survival Guide">机器人创业融资避坑指南</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="从BP撰写到投资人对接，盘点机器人领域融资的常见陷阱和实战经验，帮你少走弯路。" data-en="From pitch decks to investor meetings, the common pitfalls and hard-won lessons in robotics funding.">从BP撰写到投资人对接，盘点机器人领域融资的常见陷阱和实战经验，帮你少走弯路。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+      <!-- Article 5 -->
+      <article class="blog-card fade-in" data-category="tech">
+        <img src="https://placehold.co/800x500/1A2744/00D4AA?text=Computer+Vision&font=inter" alt="Computer Vision" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-03-12</span>
+            <span class="tag-cyan text-xs" data-cn="技术笔记" data-en="Tech Notes">技术笔记</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="轻量级计算机视觉方案在嵌入式平台上的部署实践" data-en="Deploying Lightweight CV on Embedded Platforms">轻量级计算机视觉方案在嵌入式平台上的部署实践</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="如何在Jetson Nano和树莓派上高效运行YOLO和OpenCV，实现实时物体检测与跟踪。" data-en="Running YOLO and OpenCV efficiently on Jetson Nano and Raspberry Pi for real-time detection and tracking.">如何在Jetson Nano和树莓派上高效运行YOLO和OpenCV，实现实时物体检测与跟踪。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+      <!-- Article 6 -->
+      <article class="blog-card fade-in" data-category="methodology">
+        <img src="https://placehold.co/800x500/1A2744/0891B2?text=Lean+Startup&font=inter" alt="Lean Startup" class="w-full h-52 object-cover border-b border-[#1E3A5F]">
+        <div class="p-6">
+          <div class="flex items-center gap-3 text-sm text-[#94A3B8] mb-3">
+            <span>2026-03-05</span>
+            <span class="tag-cyan text-xs" data-cn="方法论" data-en="Methodology">方法论</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">
+            <a href="#" class="hover:text-[#00D4AA] transition-colors" data-cn="一人公司的精益创业工具箱" data-en="The Solo Founder's Lean Startup Toolbox">一人公司的精益创业工具箱</a>
+          </h3>
+          <p class="text-[#94A3B8] text-sm mb-4 line-clamp-2" data-cn="推荐10个让一个人也能高效运转的工具和流程：从项目管理到客户验证，从原型设计到供应链管理。" data-en="10 tools and workflows to keep a solo founder efficient: project management, customer validation, prototyping, and supply chain.">推荐10个让一个人也能高效运转的工具和流程：从项目管理到客户验证，从原型设计到供应链管理。</p>
+          <a href="#" class="text-[#00D4AA] text-sm font-medium hover:underline" data-cn="阅读更多 →" data-en="Read More →">阅读更多 →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===== Pagination / Load More ===== -->
+    <div class="flex justify-center mt-12 fade-in">
+      <button class="btn-cyan-outline px-8 py-3 text-base cursor-pointer" data-cn="加载更多文章" data-en="Load More Articles">加载更多文章</button>
+    </div>
+
+    <!-- Page Numbers -->
+    <div class="flex justify-center items-center gap-2 mt-6 fade-in">
+      <span class="w-10 h-10 rounded-lg bg-[#00D4AA] text-white flex items-center justify-center text-sm font-medium">1</span>
+      <span class="w-10 h-10 rounded-lg bg-[#1A2744] border border-[#1E3A5F] text-[#94A3B8] flex items-center justify-center text-sm hover:border-[#00D4AA] cursor-pointer transition-all">2</span>
+      <span class="w-10 h-10 rounded-lg bg-[#1A2744] border border-[#1E3A5F] text-[#94A3B8] flex items-center justify-center text-sm hover:border-[#00D4AA] cursor-pointer transition-all">3</span>
+      <span class="text-[#94A3B8] px-2">...</span>
+      <span class="w-10 h-10 rounded-lg bg-[#1A2744] border border-[#1E3A5F] text-[#94A3B8] flex items-center justify-center text-sm hover:border-[#00D4AA] cursor-pointer transition-all">8</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="border-t border-[#1E3A5F] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+          <span class="logo-text">赛博智谷</span>
+        </div>
+        <p class="text-sm text-[#94A3B8]" data-cn="AI 机器人 × 一人公司 × 全链孵化" data-en="AI Robotics × Solo Founders × Full-Stack Incubation">AI 机器人 × 一人公司 × 全链孵化</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="快速链接" data-en="Quick Links">快速链接</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="index.html" class="hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a></li>
+          <li><a href="ecosystem.html" class="hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a></li>
+          <li><a href="cases.html" class="hover:text-[#00D4AA] transition-colors" data-cn="标杆案例" data-en="Cases">标杆案例</a></li>
+          <li><a href="space.html" class="hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a></li>
+          <li><a href="philosophy.html" class="hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="加入我们" data-en="Join Us">加入我们</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="入驻申请" data-en="Application">入驻申请</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="导师合作" data-en="Mentorship">导师合作</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="投资合作" data-en="Investment">投资合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="联系方式" data-en="Contact">联系方式</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li data-cn="地址：上海市松江区赛博智谷基地" data-en="Address: Shanghai Songjiang Cyber Wisdom Valley Base">地址：上海市松江区赛博智谷基地</li>
+          <li>contact@cyberwisdomvalley.ai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[#1E3A5F] pt-8 text-center text-sm text-[#94A3B8]">
+      <p data-cn="© 2026 赛博智谷 版权所有" data-en="© 2026 Cyber Wisdom Valley. All rights reserved.">© 2026 赛博智谷 版权所有</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

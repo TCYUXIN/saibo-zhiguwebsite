@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title lang="cn" class="lang-cn">标杆案例 | 赛博智谷</title>
+  <title lang="en" class="lang-en" style="display:none">Cases | Cyber Wisdom Valley</title>
+  <meta name="description" content="赛博智谷标杆案例：智能煎饼果子机器人 — 6臂协同全自动无人化，从学生宿舍到商业综合体的完整孵化纪实。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-dark': '#0A1628',
+            'cyber-darker': '#0F1B33',
+            'cyber-card': '#1A2744',
+            'cyber-cyan': '#00D4AA',
+            'cyber-cyan2': '#0891B2',
+            'cyber-muted': '#94A3B8',
+            'cyber-border': '#1E3A5F',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0A1628] text-[#F8FAFC] antialiased">
+
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+        <span class="logo-text hidden sm:block">赛博智谷</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a>
+        <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a>
+        <a href="cases.html" class="px-3 py-2 text-sm text-[#00D4AA] font-medium" data-cn="标杆案例" data-en="Cases">标杆案例</a>
+        <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a>
+        <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a>
+        <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="动态" data-en="Blog">动态</a>
+        <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA] transition-colors" data-cn="加入我们" data-en="Join">加入我们</a>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="ml-4 px-3 py-1.5 text-sm border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg hover:bg-[#00D4AA]/10 transition-all">English</button>
+      </div>
+      <div class="flex md:hidden items-center gap-3">
+        <button id="lang-toggle-mobile" onclick="toggleLanguage()" class="px-2 py-1 text-xs border border-[#00D4AA]/40 text-[#00D4AA] rounded-lg">English</button>
+        <button id="menu-toggle" class="p-2" aria-expanded="false">
+          <span class="hamburger-line block"></span>
+          <span class="hamburger-line mid block mt-1.5"></span>
+          <span class="hamburger-line block mt-1.5"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 px-4" style="background:rgba(10,22,40,0.98);">
+    <div class="flex flex-col gap-2 pb-4">
+      <a href="index.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">首页</a>
+      <a href="ecosystem.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">生态资源</a>
+      <a href="cases.html" class="px-3 py-2 text-sm text-[#00D4AA]">标杆案例</a>
+      <a href="space.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">场地空间</a>
+      <a href="philosophy.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">理念</a>
+      <a href="blog.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">动态</a>
+      <a href="join.html" class="px-3 py-2 text-sm text-[#F8FAFC]/80 hover:text-[#00D4AA]">加入我们</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <span class="tag-cyan mb-4 inline-block fade-in" data-cn="标杆案例" data-en="Flagship Case">标杆案例</span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold mb-6 fade-in">
+        <span data-cn="智能煎饼果子机器人" data-en="Smart Jianbing Robot">智能煎饼果子机器人</span>
+      </h1>
+      <p class="text-lg text-[#94A3B8] fade-in" data-cn="旗舰案例 · 6臂协同 · 全自动无人化 · 已落地运营" data-en="Flagship · 6-Arm Coordination · Fully Automated · In Operation">旗舰案例 · 6臂协同 · 全自动无人化 · 已落地运营</p>
+    </div>
+  </div>
+</section>
+
+<!-- Hero Image -->
+<section class="pb-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="fade-in">
+      <img src="https://placehold.co/1200x500/1A2744/00D4AA?text=Jianbing+Robot+3D+Rendering&font=inter" alt="Jianbing Robot 3D" class="rounded-2xl w-full border border-[#1E3A5F]">
+    </div>
+  </div>
+</section>
+
+<!-- Project Intro -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="fade-in">
+        <h2 class="text-3xl font-bold mb-6" data-cn="项目介绍" data-en="Project Overview">项目介绍</h2>
+        <p class="text-[#94A3B8] mb-4">
+          <span data-cn="智能煎饼果子机器人是赛博智谷孵化的旗舰项目。创始人为上海交通大学机械工程博士生，在宿舍里用3D打印造出第一代原型机。通过赛博智谷的全链孵化支持，6个月内完成从原型到商业落地。" data-en="The Smart Jianbing Robot is the flagship project incubated at Cyber Wisdom Valley. The founder, a SJTU mechanical engineering PhD student, built the first prototype in his dorm with a 3D printer. With full-stack incubation support, it went from prototype to commercial deployment in 6 months.">智能煎饼果子机器人是赛博智谷孵化的旗舰项目。创始人为上海交通大学机械工程博士生，在宿舍里用3D打印造出第一代原型机。通过赛博智谷的全链孵化支持，6个月内完成从原型到商业落地。</span>
+        </p>
+        <p class="text-[#94A3B8]">
+          <span data-cn="项目采用6轴协作机器人臂，结合计算机视觉和AI算法，实现全自动的煎饼果子制作流程。目前已在上海3个商业综合体落地运营，日均产能300+份。" data-en="The project uses a 6-axis collaborative robot arm with computer vision and AI algorithms for fully automated jianbing production. Currently operating in 3 commercial complexes in Shanghai, producing 300+ units daily.">项目采用6轴协作机器人臂，结合计算机视觉和AI算法，实现全自动的煎饼果子制作流程。目前已在上海3个商业综合体落地运营，日均产能300+份。</span>
+        </p>
+      </div>
+      <div class="fade-in">
+        <div class="case-highlight p-8">
+          <h3 class="text-xl font-bold mb-4 text-[#00D4AA]" data-cn="项目亮点" data-en="Highlights">项目亮点</h3>
+          <ul class="space-y-3 text-[#94A3B8]">
+            <li class="flex items-start gap-2">
+              <span class="text-[#00D4AA] mt-1">✦</span>
+              <span data-cn="6轴协作机器人，全自主煎饼制作" data-en="6-axis collaborative robot, fully autonomous">6轴协作机器人，全自主煎饼制作</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#00D4AA] mt-1">✦</span>
+              <span data-cn="计算机视觉识别面糊状态、加料控制" data-en="Computer vision for batter and topping control">计算机视觉识别面糊状态、加料控制</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#00D4AA] mt-1">✦</span>
+              <span data-cn="单份制作时间 &lt; 3分钟" data-en="Per-unit time &lt; 3 minutes">单份制作时间 &lt; 3分钟</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#00D4AA] mt-1">✦</span>
+              <span data-cn="已申请5项发明专利" data-en="5 invention patents filed">已申请5项发明专利</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#00D4AA] mt-1">✦</span>
+              <span data-cn="单台月营收 ¥8-12万" data-en="Monthly revenue ¥80-120K per unit">单台月营收 ¥8-12万</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOM Table -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold mb-8 fade-in" data-cn="BOM 成本拆解" data-en="BOM Cost Breakdown">BOM 成本拆解</h2>
+    <div class="overflow-x-auto fade-in">
+      <table class="bom-table">
+        <thead>
+          <tr>
+            <th data-cn="部件" data-en="Component">部件</th>
+            <th data-cn="规格" data-en="Specification">规格</th>
+            <th data-cn="数量" data-en="Qty">数量</th>
+            <th data-cn="单价 (¥)" data-en="Unit Price (¥)">单价 (¥)</th>
+            <th data-cn="备注" data-en="Notes">备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-[#F8FAFC]">协作机器人臂</td>
+            <td>6轴, 5kg负载</td>
+            <td>1</td>
+            <td>48,000</td>
+            <td>国产替代方案</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">工业相机</td>
+            <td>12MP, 全局快门</td>
+            <td>2</td>
+            <td>3,500</td>
+            <td>视觉定位+质检</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">工控机</td>
+            <td>i7, 32GB RAM</td>
+            <td>1</td>
+            <td>6,800</td>
+            <td>运行AI模型</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">3D打印结构件</td>
+            <td>PETG/碳纤维</td>
+            <td>1套</td>
+            <td>2,500</td>
+            <td>原型工坊自制</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">加热系统</td>
+            <td>电磁+温控</td>
+            <td>1</td>
+            <td>4,200</td>
+            <td>定制</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">供料系统</td>
+            <td>蠕动泵+储料罐</td>
+            <td>1套</td>
+            <td>1,800</td>
+            <td>食品级材质</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">传感器套件</td>
+            <td>温度/压力/流量</td>
+            <td>1套</td>
+            <td>1,200</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td class="text-[#F8FAFC]">机箱/外壳</td>
+            <td>不锈钢+亚克力</td>
+            <td>1</td>
+            <td>3,000</td>
+            <td>食品卫生标准</td>
+          </tr>
+          <tr style="background: rgba(0,212,170,0.05);">
+            <td class="text-[#00D4AA] font-bold" data-cn="总计" data-en="Total">总计</td>
+            <td></td>
+            <td></td>
+            <td class="text-[#00D4AA] font-bold">¥71,000</td>
+            <td class="text-[#94A3B8]" data-cn="量产可降至¥45,000" data-en="At scale: ~¥45,000">量产可降至¥45,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold mb-8 fade-in" data-cn="技术栈一览" data-en="Tech Stack">技术栈一览</h2>
+    <div class="flex flex-wrap gap-3 mb-8 fade-in">
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">ROS 2</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">Python</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">C++</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">OpenCV</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">PyTorch</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">MoveIt</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">STM32</span>
+      <span class="px-4 py-2 rounded-xl bg-[#00D4AA]/10 border border-[#00D4AA]/20 text-[#00D4AA]">ESP32</span>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="py-24">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold mb-12 text-center fade-in" data-cn="发展时间线" data-en="Development Timeline">发展时间线</h2>
+    <div class="space-y-0 fade-in">
+      <!-- Timeline Item 1 -->
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line flex-1 min-h-[80px]"></div>
+        </div>
+        <div class="pb-12">
+          <span class="text-sm text-[#00D4AA] font-medium">2025.09</span>
+          <h3 class="text-xl font-bold mt-1" data-cn="宿舍原型" data-en="Dorm Prototype">宿舍原型</h3>
+          <p class="text-[#94A3B8]" data-cn="创始人在宿舍用3D打印机制作第一代原型，验证可行性" data-en="Founder built the first prototype in his dorm with a 3D printer">创始人在宿舍用3D打印机制作第一代原型，验证可行性</p>
+        </div>
+      </div>
+      <!-- Timeline Item 2 -->
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line flex-1 min-h-[80px]"></div>
+        </div>
+        <div class="pb-12">
+          <span class="text-sm text-[#00D4AA] font-medium">2025.11</span>
+          <h3 class="text-xl font-bold mt-1" data-cn="入驻赛博智谷" data-en="Joined Cyber Wisdom Valley">入驻赛博智谷</h3>
+          <p class="text-[#94A3B8]" data-cn="正式加入孵化器，获得资金、导师和完善的设备支持" data-en="Officially joined the incubator, secured funding and mentorship">正式加入孵化器，获得资金、导师和完善的设备支持</p>
+        </div>
+      </div>
+      <!-- Timeline Item 3 -->
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line flex-1 min-h-[80px]"></div>
+        </div>
+        <div class="pb-12">
+          <span class="text-sm text-[#00D4AA] font-medium">2026.01</span>
+          <h3 class="text-xl font-bold mt-1" data-cn="二代工程样机" data-en="Gen 2 Engineering Prototype">二代工程样机</h3>
+          <p class="text-[#94A3B8]" data-cn="完成工业级设计和可靠性测试" data-en="Completed industrial design and reliability testing">完成工业级设计和可靠性测试</p>
+        </div>
+      </div>
+      <!-- Timeline Item 4 -->
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line flex-1 min-h-[80px]"></div>
+        </div>
+        <div class="pb-12">
+          <span class="text-sm text-[#00D4AA] font-medium">2026.03</span>
+          <h3 class="text-xl font-bold mt-1" data-cn="商业落地" data-en="Commercial Launch">商业落地</h3>
+          <p class="text-[#94A3B8]" data-cn="首台设备在上海商业综合体正式运营" data-en="First unit deployed in Shanghai commercial complex">首台设备在上海商业综合体正式运营</p>
+        </div>
+      </div>
+      <!-- Timeline Item 5 -->
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="pb-0">
+          <span class="text-sm text-[#00D4AA] font-medium">2026.05</span>
+          <h3 class="text-xl font-bold mt-1" data-cn="规模化部署" data-en="Scale Deployment">规模化部署</h3>
+          <p class="text-[#94A3B8]" data-cn="3个点位运营中，并启动量产融资" data-en="3 locations operational, Series A fundraising initiated">3个点位运营中，并启动量产融资</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24" style="background: linear-gradient(180deg, #0F1B33 0%, #0A1628 100%);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-8 fade-in" data-cn="你的项目也可以成为下一个标杆案例" data-en="Your Project Could Be the Next Flagship">你的项目也可以成为下一个标杆案例</h2>
+    <a href="join.html" class="btn-cyan text-lg px-10 py-4 fade-in">
+      <span data-cn="加入孵化计划" data-en="Join Incubation Program">加入孵化计划</span>
+    </a>
+  </div>
+</section>
+
+<footer class="border-t border-[#1E3A5F] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D4AA] to-[#0891B2] flex items-center justify-center text-white font-bold text-sm">C</div>
+          <span class="logo-text">赛博智谷</span>
+        </div>
+        <p class="text-sm text-[#94A3B8]" data-cn="AI 机器人 × 一人公司 × 全链孵化" data-en="AI Robotics × Solo Founders × Full-Stack Incubation">AI 机器人 × 一人公司 × 全链孵化</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="快速链接" data-en="Quick Links">快速链接</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="index.html" class="hover:text-[#00D4AA] transition-colors" data-cn="首页" data-en="Home">首页</a></li>
+          <li><a href="ecosystem.html" class="hover:text-[#00D4AA] transition-colors" data-cn="生态资源" data-en="Ecosystem">生态资源</a></li>
+          <li><a href="space.html" class="hover:text-[#00D4AA] transition-colors" data-cn="场地空间" data-en="Space">场地空间</a></li>
+          <li><a href="philosophy.html" class="hover:text-[#00D4AA] transition-colors" data-cn="理念" data-en="Philosophy">理念</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="加入我们" data-en="Join Us">加入我们</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="入驻申请" data-en="Application">入驻申请</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="导师合作" data-en="Mentorship">导师合作</a></li>
+          <li><a href="join.html" class="hover:text-[#00D4AA] transition-colors" data-cn="投资合作" data-en="Investment">投资合作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4" data-cn="联系方式" data-en="Contact">联系方式</h4>
+        <ul class="space-y-2 text-sm text-[#94A3B8]">
+          <li data-cn="地址：上海市松江区赛博智谷基地" data-en="Address: Shanghai Songjiang Cyber Wisdom Valley Base">地址：上海市松江区赛博智谷基地</li>
+          <li>contact@cyberwisdomvalley.ai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[#1E3A5F] pt-8 text-center text-sm text-[#94A3B8]">
+      <p data-cn="© 2026 赛博智谷 版权所有" data-en="© 2026 Cyber Wisdom Valley. All rights reserved.">© 2026 赛博智谷 版权所有</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
